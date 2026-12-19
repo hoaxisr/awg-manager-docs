@@ -47,6 +47,8 @@ USB-накопитель должен быть отформатирован в *
 
 Откройте WebCLI-консоль роутера: `http://192.168.1.1/a`. Введите `opkg disk`, нажмите `Tab` — выберите имя накопителя из подсказки. Затем укажите URL установщика под вашу архитектуру:
 
+![WebCLI/RCI терминал](/img/install/rci.png)
+
 ```bash
 # MipsBE (EN7512/EN7516)
 opkg disk <накопитель> https://bin.entware.net/mipssf-k3.4/installer/mips-installer.tar.gz
@@ -133,28 +135,96 @@ opkg install awg-manager
 
 ## Альтернативный способ установки на роутер
 
-### Выполнить шаги по установке Entware и завести себе доменное имя для доступа в веб-конфигуратор роутера
+### Шаг 1. Установим необходимые пакеты и Entware 
 
->[!TIP]
->Выполните шаги 1.1-1.5 из первой инструкции
+Открываем свою любимый браузер и входим в веб-конфигуратор своего роутера (обычно это `http://192.168.1.1`)
 
-### Подключаемся к вебконфигуратору роутера через KeenDNS 
+Откройте WebCLI-консоль роутера: `http://192.168.1.1/a`. Введите `opkg disk`, нажмите `Tab` — выберите имя накопителя из подсказки. Затем укажите URL установщика под вашу архитектуру:
 
-Заходим в вебконфигуратор, находим шестеренку и находим там `Консоль RCI`, далее все команды выполняем там по одной.
+![Дотсуп к RCI терминалу](/img/install/rci.png)
 
+```bash
+# MipsBE (EN7512/EN7516)
+opkg disk <накопитель> https://bin.entware.net/mipssf-k3.4/installer/mips-installer.tar.gz
+```
 
-`exec wget -O /opt/tmp/install.sh http://repo.hoaxisr.ru/install.sh`
+```bash
+# Mipsel (MT7628 / MT7621)
+opkg disk <накопитель> https://bin.entware.net/mipselsf-k3.4/installer/mipsel-installer.tar.gz
+```
 
-`exec sh -c "export PATH=/opt/bin:/opt/sbin:/bin:/sbin:/usr/bin:/usr/sbin && sh /opt/tmp/install.sh > /opt/tmp/log-awgm 2>&1 &"`
+```bash
+# Aarch64 (MT7622 / MT7981 / MT7988)
+opkg disk <накопитель> https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz
+```
 
-Дожидаемся установки (в логах роутера будет видно, может потребоваться время)
+Для встроенной памяти `<накопитель>` = `storage:`. Для USB-флешки — имя диска, например `Label:` (с подсказкой по Tab).
 
-Далее вы можете настроить удаленный доступ к AWG-Manager 
+>[!NOTE]
+>Все дальнейшие действия будем выполнять только в веб-конфигураторе роутера, нам не нужен доступ ни к SSH, ни какие-либо сторонние программы или клиенты.
+
+### Шаг 2. Выполним установку AWG-Manager
+
+В той же строке выполнянения команд вставляем команду для скачивания скрипта установки AWG-Manager.
+```bash
+exec wget -O /opt/tmp/install.sh http://repo.hoaxisr.ru/install.sh
+```
+
+![Скачиваем скрипт установки](/img/install/install-awgm.png)
+
+После того как мы увидели успешный результат скачивания:
+
+![Успешный успех](/img/install/download_success.png)
+
+Вставляем следующую команду для запуска установки AWG-Manager.
+
+```bash
+exec sh -c "export PATH=/opt/bin:/opt/sbin:/bin:/sbin:/usr/bin:/usr/sbin && sh /opt/tmp/install.sh > /opt/tmp/log-awgm 2>&1 &"
+```
+
+![Copy-past](/img/install/install_it.png)
+
+После ввода команды установки мы должны увидеть следующее сообщение:
+
+![Результат выполнения команды](/img/install/result.png)
+
+### Шаг 3. Проверка результата установки
+
+Следуем в "Накопители и диски" и открываем свой накопитель. Открываем лог установки
+
+![Журнал установки AWG-M](/img/install/logs.png)
+
+Открываем этот файл и убеждаемся, что установка прошла успешно.
+
+![Еще один успех](/img/install/victory.png)
+
+### Шаг 4. Настроим удаленный доступ к AWG-Manager
+
+В разделе "Доменное имя" настроим доступ к панели AWG-Manager через KeenDNS.
 
 >[!TIP]
 >Используйте метод доступа "Авторизованный", и никогда не открывайте панель без пароля в Интернет.
 
+![KeenDNS vs AWGM](/img/install/keendns.png)
 
+### Шаг 5. (опционально) Обеспечим себе SSH доступ к Entware через KeenDNS и панель AWG-Manager
+
+Входим в панель AWG-Manager (через ранее настроенный KeenDNS) и изменим уровень использования панели до максимального.
+
+
+![Уровни использования ПО](/img/install/level.png)
+
+Теперь у нас есть возможность установить и использовать терминал.
+
+![Терминал](/img/install/ttyd.png)
+![Установка ttyd](/img/install/ttyd_install.png)
+
+После установки мы можем войти в SSH Entware по учетным данным:
+
+Логин - `root`
+Пароль - `keenetic`
+
+![Вход в SSH](/img/install/login.png)
 
 ## Первый вход
 
