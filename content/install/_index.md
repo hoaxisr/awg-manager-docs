@@ -247,7 +247,10 @@ exec sh -c "export PATH=/opt/bin:/opt/sbin:/bin:/sbin:/usr/bin:/usr/sbin && sh /
 
 ![awg-manager после первого входа](/img/install/ui-first-login.png)
 
-## Обновление
+## Обновление (через SSH Enware)
+
+>[!NOTE]
+>Команды выполнять необходимо в SSH Entware!
 
 Повторный запуск установщика обновит до последней версии:
 
@@ -263,6 +266,9 @@ opkg upgrade awg-manager
 ```
 
 ## Установка конкретной версии (downgrade)
+
+>[!NOTE]
+>Команды выполнять необходимо в SSH Entware!
 
 Если нужна более ранняя стабильная версия (например, после релиза с регрессией) — напрямую из репозитория:
 
@@ -286,6 +292,9 @@ opkg install --force-downgrade http://repo.hoaxisr.ru/mips-k3.4/awg-manager_ВЕ
 {{< /callout >}}
 
 ## Полное удаление
+
+>[!NOTE]
+>Команды выполнять необходимо в SSH Entware!
 
 ```bash
 opkg remove awg-manager && \
