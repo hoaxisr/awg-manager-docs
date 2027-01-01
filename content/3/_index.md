@@ -20,6 +20,17 @@ AWG Manager 3 добавляет на роутер Keenetic VPN-туннели W
   {{< card link="components/" title="Компоненты" subtitle="Какой для чего, установка и удаление" >}}
 {{< /cards >}}
 
+## Руководство
+
+{{< cards >}}
+  {{< card link="tunnels/" title="Туннели" subtitle="Список, настройки, проверка связи, скорость" >}}
+  {{< card link="firc/" title="FIRC" subtitle="Какие сайты открывать через туннель, обход без VPN" >}}
+  {{< card link="shoes/" title="Shoes" subtitle="Какие сайты открывать через туннель, весь трафик устройства" >}}
+  {{< card link="proxy/" title="Прокси" subtitle="Ссылки и подписки, выбор узла" >}}
+  {{< card link="server/" title="Сервер AmneziaWG" subtitle="Подключение к дому с телефона и ноутбука" >}}
+  {{< card link="access/" title="Доступ из интернета" subtitle="Панель снаружи, порты, имена KeenDNS" >}}
+{{< /cards >}}
+
 ## Ставить сейчас или подождать
 
 Подождите стабильной версии, если:
