@@ -29,6 +29,12 @@ AWG Manager 3 добавляет на роутер Keenetic VPN-туннели W
   {{< card link="proxy/" title="Прокси" subtitle="Ссылки и подписки, выбор узла" >}}
   {{< card link="server/" title="Сервер AmneziaWG" subtitle="Подключение к дому с телефона и ноутбука" >}}
   {{< card link="access/" title="Доступ из интернета" subtitle="Панель снаружи, порты, имена KeenDNS" >}}
+  {{< card link="overview/" title="Обзор и монитор трафика" subtitle="Что работает сейчас, сколько трафика прошло" >}}
+  {{< card link="terminal/" title="Терминал" subtitle="Командная строка роутера в браузере" >}}
+  {{< card link="updates/" title="Обновление панели" subtitle="Что прервётся и что делать, если не прошло" >}}
+  {{< card link="settings/" title="Настройки панели" subtitle="Язык, вход, адрес и порт, ключ API" >}}
+  {{< card link="diagnostics/" title="Диагностика и журнал" subtitle="Поиск неисправности, отчёт для разработчиков" >}}
+  {{< card link="faq/" title="Частые вопросы" subtitle="Короткие ответы со ссылками" >}}
 {{< /cards >}}
 
 ## Ставить сейчас или подождать
@@ -55,4 +61,4 @@ AWG Manager 3 добавляет на роутер Keenetic VPN-туннели W
 
 ## Нашли ошибку
 
-Напишите в [GitHub](https://github.com/hoaxisr/awg-manager/issues) или в [чат](https://t.me/awgmanager). Укажите модель роутера и версию KeeneticOS, приложите отчёт: в панели откройте «Диагностика» и нажмите «Скачать отчёт».
+Напишите в [GitHub](https://github.com/hoaxisr/awg-manager/issues) или в [чат](https://t.me/awgmanager). Укажите модель роутера и версию KeeneticOS, приложите отчёт: в панели откройте «Диагностика» и нажмите «Скачать отчёт». [Что в нём есть]({{< relref "diagnostics.md#отчёт-для-разработчиков" >}}).
