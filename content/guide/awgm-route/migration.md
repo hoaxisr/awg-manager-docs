@@ -44,7 +44,11 @@ weight: 6
 
 ## Как вернуться на прежнюю версию
 
-Выполняется по SSH на роутере. Пример — для `mipsel`; для своей архитектуры подставьте каталог репозитория и имя пакета прежней версии панели.
+{{< callout type="warning" >}}
+Версий 2.21.x в репозитории больше нет. Вернуться можно, только если у вас сохранился файл пакета прежней версии. Проверьте это до первой команды: она удаляет `firc`.
+{{< /callout >}}
+
+Выполняется по SSH на роутере. Файл пакета заранее положите в `/opt/tmp`. Пример — для `mipsel`; для своей архитектуры подставьте имя своего файла.
 
 ```sh
 C=$(ls -d /opt/etc/awg-manager/firc-migration/2*/ | tail -1)   # последняя копия
@@ -53,16 +57,10 @@ cp -a ${C}firc/. /opt/etc/firc/
 mkdir -p /opt/var/lib/firc
 cp -a ${C}hwid /opt/var/lib/firc/hwid      # подписки привязаны к hwid
 cd /opt/tmp
-curl -fo awg-manager_2.21.4_mipsel-3.4-kn.ipk http://repo.hoaxisr.ru/mipsel-k3.4/awg-manager_2.21.4_mipsel-3.4-kn.ipk
 opkg install --force-downgrade ./awg-manager_2.21.4_mipsel-3.4-kn.ipk
-rm awg-manager_2.21.4_mipsel-3.4-kn.ipk
 ```
 
 Затем в прежней панели: **Маршрутизация → AWGM Route → «Установить»** — рантайм встанет на возвращённую конфигурацию, затем **«Запустить»**. Если до переезда AWGM Route был выключен (в `manifest.json` копии `"wasEnabled": false`), «Запустить» не нажимайте.
-
-{{< callout type="warning" >}}
-`opkg download awg-manager` берёт уже установленную версию, поэтому прежнюю версию панели скачивайте по прямой ссылке, как в примере.
-{{< /callout >}}
 
 ## Удаление панели
 

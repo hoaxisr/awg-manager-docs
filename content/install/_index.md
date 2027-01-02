@@ -121,17 +121,17 @@ wget -qO- http://repo.hoaxisr.ru/install.sh | sh
 Если предпочитаете не запускать внешний скрипт:
 
 ```bash
-# 1. Определить архитектуру репозитория (aarch64-k3.10 / mipsel-k3.4 / mips-k3.4)
-ARCH=$(opkg print-architecture | grep '_kn' | awk '{print $2}' | sed 's/_kn.*//' | sed 's/-\([0-9]\)/-k\1/')
-
-# 2. Добавить репозиторий
+# 1. Добавить репозиторий
 mkdir -p /opt/etc/opkg
-echo "src/gz hoaxisr http://repo.hoaxisr.ru/${ARCH}" > /opt/etc/opkg/awg_manager.conf
+grep -qs repo.hoaxisr.ru /opt/etc/opkg.conf /opt/etc/opkg/*.conf ||
+  echo "src/gz hoaxisr http://repo.hoaxisr.ru/$(opkg print-architecture | awk '$2 ~ /_kn$/ {sub(/_kn$/, "", $2); sub(/-/, "-k", $2); print $2; exit}')" > /opt/etc/opkg/hoaxisr.conf
 
-# 3. Установить
+# 2. Установить
 opkg update
 opkg install awg-manager
 ```
+
+Команда одна для всех роутеров: архитектуру она определяет сама. Если репозиторий уже подключён (например, для FIRC), запись останется прежней.
 
 ## Альтернативный способ установки на роутер
 
@@ -270,7 +270,7 @@ opkg upgrade awg-manager
 >[!NOTE]
 >Команды выполнять необходимо в SSH Entware!
 
-Если нужна более ранняя стабильная версия (например, после релиза с регрессией) — напрямую из репозитория:
+Если нужна предыдущая версия (например, после релиза с регрессией) — напрямую из репозитория:
 
 ```bash
 # Для aarch64:
@@ -283,9 +283,9 @@ opkg install --force-downgrade http://repo.hoaxisr.ru/mipsel-k3.4/awg-manager_В
 opkg install --force-downgrade http://repo.hoaxisr.ru/mips-k3.4/awg-manager_ВЕРСИЯ_mips-3.4-kn.ipk
 ```
 
-Подставьте номер версии вместо `ВЕРСИЯ` — например, `2.16.4`.
+Подставьте номер версии вместо `ВЕРСИЯ` — например, `2.22.2`.
 
-В репозитории хранятся **последние 5 стабильных версий**. Какие именно доступны сейчас, видно прямо в каталоге своей архитектуры: [aarch64-k3.10](http://repo.hoaxisr.ru/aarch64-k3.10/), [mipsel-k3.4](http://repo.hoaxisr.ru/mipsel-k3.4/), [mips-k3.4](http://repo.hoaxisr.ru/mips-k3.4/). Более ранние версии — в [GitHub Releases](https://github.com/hoaxisr/awg-manager/releases).
+Доступны только те версии, что лежат в каталоге вашей архитектуры: [aarch64-k3.10](http://repo.hoaxisr.ru/aarch64-k3.10/), [mipsel-k3.4](http://repo.hoaxisr.ru/mipsel-k3.4/), [mips-k3.4](http://repo.hoaxisr.ru/mips-k3.4/). Сейчас это 2.22.2 и 2.22.3.
 
 {{< callout type="warning" >}}
 При переходе между версиями может потребоваться **пересоздать туннели** (загрузить конфиги заново). По старым версиям поддержка не осуществляется.
@@ -304,7 +304,7 @@ ndmc -c "no ip host awgm-dnscheck.test" && \
 ndmc -c "system configuration save"
 ```
 
-Удалит пакет, файл репозитория, все настройки и данные, включая копии `awg-manager.pre-restore-*`, которые оставляло восстановление из бэкапа в версиях до 2.19.10. Если хотите сохранить настройки для переустановки — уберите строку `rm -rf …` из команды.
+Удалит пакет, файл репозитория, все настройки и данные, включая копии `awg-manager.pre-restore-*`, которые оставляло восстановление из бэкапа в версиях до 2.19.10. Если репозиторий добавляли вручную, его запись — `/opt/etc/opkg/hoaxisr.conf`: она общая с FIRC, удаляйте её, только если FIRC не стоит. Если хотите сохранить настройки для переустановки — уберите строку `rm -rf …` из команды.
 
 Всё остальное (хуки в `/opt/etc/ndm/netfilter.d`, каталоги в `/opt/var`, временные файлы в `/opt/tmp`) пакет снимает сам. Версии до 2.17.4 включительно этого не делали — после их удаления допишите:
 
